@@ -1,0 +1,33 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3">{{ $titol }}</h1>
+        <span class="badge bg-secondary">{{ $productes->count() }} productes</span>
+    </div>
+
+    <table class="table table-striped bg-white">
+        <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Nom</th>
+            <th>Plataforma</th>
+            <th class="text-end">Preu</th>
+        </tr>
+        </thead>
+        <tbody>
+        @forelse ($productes as $producte)
+            <tr>
+                <td>{{ $producte->sku }}</td>
+                <td>{{ $producte->nom }}</td>
+                <td>{{ $producte->plataforma->value }}</td>
+                <td class="text-end">{{ number_format($producte->preu_venda, 2, ',', '.') }} €</td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="4" class="text-muted">No hi ha cap producte.</td>
+            </tr>
+        @endforelse
+        </tbody>
+    </table>
+@endsection
