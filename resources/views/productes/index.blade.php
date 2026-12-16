@@ -3,7 +3,10 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3">{{ $titol }}</h1>
-        <span class="badge bg-secondary">{{ $productes->count() }} productes</span>
+        <div>
+            <span class="badge bg-secondary me-2">{{ $productes->count() }} productes</span>
+            <a href="{{ route('productes.create') }}" class="btn btn-success">Nou producte</a>
+        </div>
     </div>
 
     <table class="table table-striped bg-white">
