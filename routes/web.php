@@ -17,5 +17,9 @@ Route::get('/productes', [ProducteController::class, 'index'])->name('productes.
 Route::get('/productes/create', [ProducteController::class, 'create'])->name('productes.create');
 Route::post('/productes', [ProducteController::class, 'store'])->name('productes.store');
 Route::get('/productes/plataforma/{plataforma}', [ProducteController::class, 'perPlataforma'])->name('productes.plataforma');
+Route::get('/productes/{producte}', [ProducteController::class, 'show'])->name('productes.show');
+Route::get('/productes/{producte}/edit', [ProducteController::class, 'edit'])->name('productes.edit');
+Route::put('/productes/{producte}', [ProducteController::class, 'update'])->name('productes.update');
+Route::get('/productes/{producte}/desactivar', [ProducteController::class, 'desactivar'])->name('productes.desactivar');
 
 Route::get('/categories', [CategoriaController::class, 'index'])->name('categories.index');

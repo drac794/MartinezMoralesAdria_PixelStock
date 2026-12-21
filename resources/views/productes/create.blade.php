@@ -8,19 +8,19 @@
 
         <div class="mb-3">
             <label class="form-label">SKU</label>
-            <input type="text" name="sku" class="form-control">
+            <input type="text" name="sku" class="form-control" value="{{ old('sku') }}">
         </div>
 
         <div class="mb-3">
             <label class="form-label">Nom</label>
-            <input type="text" name="nom" class="form-control">
+            <input type="text" name="nom" class="form-control" value="{{ old('nom') }}">
         </div>
 
         <div class="mb-3">
             <label class="form-label">Plataforma</label>
             <select name="plataforma" class="form-select">
                 @foreach ($plataformes as $plataforma)
-                    <option value="{{ $plataforma->value }}">{{ $plataforma->value }}</option>
+                    <option value="{{ $plataforma->value }}" @selected(old('plataforma') == $plataforma->value)>{{ $plataforma->value }}</option>
                 @endforeach
             </select>
         </div>
@@ -29,14 +29,14 @@
             <label class="form-label">Categoria</label>
             <select name="categoria_id" class="form-select">
                 @foreach ($categories as $categoria)
-                    <option value="{{ $categoria->id }}">{{ $categoria->nom }}</option>
+                    <option value="{{ $categoria->id }}" @selected(old('categoria_id') == $categoria->id)>{{ $categoria->nom }}</option>
                 @endforeach
             </select>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Preu de venda</label>
-            <input type="number" step="0.01" name="preu_venda" class="form-control">
+            <input type="number" step="0.01" name="preu_venda" class="form-control" value="{{ old('preu_venda') }}">
         </div>
 
         <div>
